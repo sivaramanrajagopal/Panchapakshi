@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Sun, Moon, Bird, Star, ChevronDown, ChevronUp, Info } from 'lucide-react';
+import panchapakshiData from '../panchapakshi_complete_data.json';
 
 const PanchapakshiApp = () => {
   const [selectedNakshatra, setSelectedNakshatra] = useState('Ashwini');
@@ -162,6 +163,18 @@ const PanchapakshiApp = () => {
     Revati: 'ரேவதி'
   };
 
+  const birdOrder = ['vulture', 'owl', 'crow', 'cock', 'peacock'];
+
+  const createSubBirdSequence = (mainBirdKey) => {
+    const sequence = [];
+    const mainIndex = birdOrder.indexOf(mainBirdKey);
+    for (let i = 0; i < birdOrder.length; i++) {
+      const index = (mainIndex + i * 3) % birdOrder.length;
+      sequence.push(birdOrder[index]);
+    }
+    return sequence;
+  };
+
   const relationshipLabels = {
     en: { same: 'Self', friend: 'Friend', enemy: 'Enemy', neutral: 'Neutral' },
     ta: { same: 'சுயம்', friend: 'நண்பன்', enemy: 'எதிரி', neutral: 'நடுநிலை' }
@@ -186,13 +199,10 @@ const PanchapakshiApp = () => {
   const pakshaOptionLabels = language === 'ta'
     ? { waxing: 'வளர்பிறை', waning: 'தேய்பிறை' }
     : { waxing: 'Waxing (வளர்பிறை)', waning: 'Waning (தேய்பிறை)' };
-  const legendRows = [
-    { key: 'vulture', sequence: ['vulture', 'cock', 'owl', 'peacock', 'crow'] },
-    { key: 'owl', sequence: ['owl', 'peacock', 'crow', 'vulture', 'cock'] },
-    { key: 'crow', sequence: ['crow', 'vulture', 'cock', 'owl', 'peacock'] },
-    { key: 'cock', sequence: ['cock', 'owl', 'peacock', 'crow', 'vulture'] },
-    { key: 'peacock', sequence: ['peacock', 'crow', 'vulture', 'cock', 'owl'] }
-  ];
+  const legendRows = birdOrder.map((birdKey) => ({
+    key: birdKey,
+    sequence: createSubBirdSequence(birdKey)
+  }));
 
   const toggleLanguage = () =>
     setLanguage((prev) => (prev === 'en' ? 'ta' : 'en'));
@@ -348,8 +358,8 @@ const PanchapakshiApp = () => {
     };
   };
 
-  // Complete authentic data from JSON
-  const panchapakshiData = {"krishna":{"Sunday":{"day":[{"Kozhi":"உண்ணுதல்","Valluru":"நடத்துதல்","Aandhai":"இறப்பு","Mayil":"உறக்கம்","Kakam":"ஆட்சி"},{"Kozhi":"இறப்பு","Valluru":"உண்ணுதல்","Aandhai":"உறக்கம்","Mayil":"ஆட்சி","Kakam":"நடத்துதல்"},{"Kozhi":"உறக்கம்","Valluru":"இறப்பு","Aandhai":"ஆட்சி","Mayil":"நடத்துதல்","Kakam":"உண்ணுதல்"},{"Kozhi":"ஆட்சி","Valluru":"உறக்கம்","Aandhai":"நடத்துதல்","Mayil":"உண்ணுதல்","Kakam":"இறப்பு"},{"Kozhi":"நடத்துதல்","Valluru":"ஆட்சி","Aandhai":"உண்ணுதல்","Mayil":"இறப்பு","Kakam":"உறக்கம்"}],"night":[{"Kozhi":"நடத்துதல்","Valluru":"உண்ணுதல்","Aandhai":"ஆட்சி","Mayil":"உறக்கம்","Kakam":"இறப்பு"},{"Kozhi":"இறப்பு","Valluru":"உறக்கம்","Aandhai":"உண்ணுதல்","Mayil":"நடத்துதல்","Kakam":"ஆட்சி"},{"Kozhi":"ஆட்சி","Valluru":"நடத்துதல்","Aandhai":"உறக்கம்","Mayil":"இறப்பு","Kakam":"உண்ணுதல்"},{"Kozhi":"உண்ணுதல்","Valluru":"இறப்பு","Aandhai":"நடத்துதல்","Mayil":"ஆட்சி","Kakam":"உறக்கம்"},{"Kozhi":"உறக்கம்","Valluru":"ஆட்சி","Aandhai":"இறப்பு","Mayil":"உண்ணுதல்","Kakam":"நடத்துதல்"}]},"Tuesday":{"day":[{"Kozhi":"உண்ணுதல்","Valluru":"நடத்துதல்","Aandhai":"இறப்பு","Mayil":"உறக்கம்","Kakam":"ஆட்சி"},{"Kozhi":"இறப்பு","Valluru":"உண்ணுதல்","Aandhai":"உறக்கம்","Mayil":"ஆட்சி","Kakam":"நடத்துதல்"},{"Kozhi":"உறக்கம்","Valluru":"இறப்பு","Aandhai":"ஆட்சி","Mayil":"நடத்துதல்","Kakam":"உண்ணுதல்"},{"Kozhi":"ஆட்சி","Valluru":"உறக்கம்","Aandhai":"நடத்துதல்","Mayil":"உண்ணுதல்","Kakam":"இறப்பு"},{"Kozhi":"நடத்துதல்","Valluru":"ஆட்சி","Aandhai":"உண்ணுதல்","Mayil":"இறப்பு","Kakam":"உறக்கம்"}],"night":[{"Kozhi":"நடத்துதல்","Valluru":"உண்ணுதல்","Aandhai":"ஆட்சி","Mayil":"உறக்கம்","Kakam":"இறப்பு"},{"Kozhi":"இறப்பு","Valluru":"உறக்கம்","Aandhai":"உண்ணுதல்","Mayil":"நடத்துதல்","Kakam":"ஆட்சி"},{"Kozhi":"ஆட்சி","Valluru":"நடத்துதல்","Aandhai":"உறக்கம்","Mayil":"இறப்பு","Kakam":"உண்ணுதல்"},{"Kozhi":"உண்ணுதல்","Valluru":"இறப்பு","Aandhai":"நடத்துதல்","Mayil":"ஆட்சி","Kakam":"உறக்கம்"},{"Kozhi":"உறக்கம்","Valluru":"ஆட்சி","Aandhai":"இறப்பு","Mayil":"உண்ணுதல்","Kakam":"நடத்துதல்"}]},"Monday":{"day":[{"Kozhi":"ஆட்சி","Valluru":"உறக்கம்","Aandhai":"நடத்துதல்","Mayil":"உண்ணுதல்","Kakam":"இறப்பு"},{"Kozhi":"நடத்துதல்","Valluru":"ஆட்சி","Aandhai":"உண்ணுதல்","Mayil":"இறப்பு","Kakam":"உறக்கம்"},{"Kozhi":"உண்ணுதல்","Valluru":"நடத்துதல்","Aandhai":"இறப்பு","Mayil":"உறக்கம்","Kakam":"ஆட்சி"},{"Kozhi":"இறப்பு","Valluru":"உண்ணுதல்","Aandhai":"உறக்கம்","Mayil":"ஆட்சி","Kakam":"நடத்துதல்"},{"Kozhi":"உறக்கம்","Valluru":"இறப்பு","Aandhai":"ஆட்சி","Mayil":"நடத்துதல்","Kakam":"உண்ணுதல்"}],"night":[{"Kozhi":"உண்ணுதல்","Valluru":"இறப்பு","Aandhai":"நடத்துதல்","Mayil":"ஆட்சி","Kakam":"உறக்கம்"},{"Kozhi":"உறக்கம்","Valluru":"ஆட்சி","Aandhai":"இறப்பு","Mayil":"உண்ணுதல்","Kakam":"நடத்துதல்"},{"Kozhi":"நடத்துதல்","Valluru":"உண்ணுதல்","Aandhai":"ஆட்சி","Mayil":"உறக்கம்","Kakam":"இறப்பு"},{"Kozhi":"இறப்பு","Valluru":"உறக்கம்","Aandhai":"உண்ணுதல்","Mayil":"நடத்துதல்","Kakam":"ஆட்சி"},{"Kozhi":"ஆட்சி","Valluru":"நடத்துதல்","Aandhai":"உறக்கம்","Mayil":"இறப்பு","Kakam":"உண்ணுதல்"}]},"Saturday":{"day":[{"Kozhi":"ஆட்சி","Valluru":"உறக்கம்","Aandhai":"நடத்துதல்","Mayil":"உண்ணுதல்","Kakam":"இறப்பு"},{"Kozhi":"நடத்துதல்","Valluru":"ஆட்சி","Aandhai":"உண்ணுதல்","Mayil":"இறப்பு","Kakam":"உறக்கம்"},{"Kozhi":"உண்ணுதல்","Valluru":"நடத்துதல்","Aandhai":"இறப்பு","Mayil":"உறக்கம்","Kakam":"ஆட்சி"},{"Kozhi":"இறப்பு","Valluru":"உண்ணுதல்","Aandhai":"உறக்கம்","Mayil":"ஆட்சி","Kakam":"நடத்துதல்"},{"Kozhi":"உறக்கம்","Valluru":"இறப்பு","Aandhai":"ஆட்சி","Mayil":"நடத்துதல்","Kakam":"உண்ணுதல்"}],"night":[{"Kozhi":"உண்ணுதல்","Valluru":"இறப்பு","Aandhai":"நடத்துதல்","Mayil":"ஆட்சி","Kakam":"உறக்கம்"},{"Kozhi":"உறக்கம்","Valluru":"ஆட்சி","Aandhai":"இறப்பு","Mayil":"உண்ணுதல்","Kakam":"நடத்துதல்"},{"Kozhi":"நடத்துதல்","Valluru":"உண்ணுதல்","Aandhai":"ஆட்சி","Mayil":"உறக்கம்","Kakam":"இறப்பு"},{"Kozhi":"இறப்பு","Valluru":"உறக்கம்","Aandhai":"உண்ணுதல்","Mayil":"நடத்துதல்","Kakam":"ஆட்சி"},{"Kozhi":"ஆட்சி","Valluru":"நடத்துதல்","Aandhai":"உறக்கம்","Mayil":"இறப்பு","Kakam":"உண்ணுதல்"}]},"Wednesday":{"day":[{"Kozhi":"உறக்கம்","Valluru":"இறப்பு","Aandhai":"ஆட்சி","Mayil":"நடத்துதல்","Kakam":"உண்ணுதல்"},{"Kozhi":"ஆட்சி","Valluru":"உறக்கம்","Aandhai":"நடத்துதல்","Mayil":"உண்ணுதல்","Kakam":"இறப்பு"},{"Kozhi":"நடத்துதல்","Valluru":"ஆட்சி","Aandhai":"உண்ணுதல்","Mayil":"இறப்பு","Kakam":"உறக்கம்"},{"Kozhi":"உண்ணுதல்","Valluru":"நடத்துதல்","Aandhai":"இறப்பு","Mayil":"உறக்கம்","Kakam":"ஆட்சி"},{"Kozhi":"இறப்பு","Valluru":"உண்ணுதல்","Aandhai":"உறக்கம்","Mayil":"ஆட்சி","Kakam":"நடத்துதல்"}],"night":[{"Kozhi":"இறப்பு","Valluru":"உறக்கம்","Aandhai":"உண்ணுதல்","Mayil":"நடத்துதல்","Kakam":"ஆட்சி"},{"Kozhi":"ஆட்சி","Valluru":"நடத்துதல்","Aandhai":"உறக்கம்","Mayil":"இறப்பு","Kakam":"உண்ணுதல்"},{"Kozhi":"உண்ணுதல்","Valluru":"இறப்பு","Aandhai":"நடத்துதல்","Mayil":"ஆட்சி","Kakam":"உறக்கம்"},{"Kozhi":"உறக்கம்","Valluru":"ஆட்சி","Aandhai":"இறப்பு","Mayil":"உண்ணுதல்","Kakam":"நடத்துதல்"},{"Kozhi":"நடத்துதல்","Valluru":"உண்ணுதல்","Aandhai":"ஆட்சி","Mayil":"உறக்கம்","Kakam":"இறப்பு"}]},"Thursday":{"day":[{"Kozhi":"நடத்துதல்","Valluru":"ஆட்சி","Aandhai":"உண்ணுதல்","Mayil":"இறப்பு","Kakam":"உறக்கம்"},{"Kozhi":"உண்ணுதல்","Valluru":"நடத்துதல்","Aandhai":"இறப்பு","Mayil":"உறக்கம்","Kakam":"ஆட்சி"},{"Kozhi":"இறப்பு","Valluru":"உண்ணுதல்","Aandhai":"உறக்கம்","Mayil":"ஆட்சி","Kakam":"நடத்துதல்"},{"Kozhi":"உறக்கம்","Valluru":"இறப்பு","Aandhai":"ஆட்சி","Mayil":"நடத்துதல்","Kakam":"உண்ணுதல்"},{"Kozhi":"ஆட்சி","Valluru":"உறக்கம்","Aandhai":"நடத்துதல்","Mayil":"உண்ணுதல்","Kakam":"இறப்பு"}],"night":[{"Kozhi":"ஆட்சி","Valluru":"நடத்துதல்","Aandhai":"உறக்கம்","Mayil":"இறப்பு","Kakam":"உண்ணுதல்"},{"Kozhi":"உண்ணுதல்","Valluru":"இறப்பு","Aandhai":"நடத்துதல்","Mayil":"ஆட்சி","Kakam":"உறக்கம்"},{"Kozhi":"உறக்கம்","Valluru":"ஆட்சி","Aandhai":"இறப்பு","Mayil":"உண்ணுதல்","Kakam":"நடத்துதல்"},{"Kozhi":"நடத்துதல்","Valluru":"உண்ணுதல்","Aandhai":"ஆட்சி","Mayil":"உறக்கம்","Kakam":"இறப்பு"},{"Kozhi":"இறப்பு","Valluru":"உறக்கம்","Aandhai":"உண்ணுதல்","Mayil":"நடத்துதல்","Kakam":"ஆட்சி"}]},"Friday":{"day":[{"Kozhi":"இறப்பு","Valluru":"உண்ணுதல்","Aandhai":"உறக்கம்","Mayil":"ஆட்சி","Kakam":"நடத்துதல்"},{"Kozhi":"உறக்கம்","Valluru":"இறப்பு","Aandhai":"ஆட்சி","Mayil":"நடத்துதல்","Kakam":"உண்ணுதல்"},{"Kozhi":"ஆட்சி","Valluru":"உறக்கம்","Aandhai":"நடத்துதல்","Mayil":"உண்ணுதல்","Kakam":"இறப்பு"},{"Kozhi":"நடத்துதல்","Valluru":"ஆட்சி","Aandhai":"உண்ணுதல்","Mayil":"இறப்பு","Kakam":"உறக்கம்"},{"Kozhi":"உண்ணுதல்","Valluru":"நடத்துதல்","Aandhai":"இறப்பு","Mayil":"உறக்கம்","Kakam":"ஆட்சி"}],"night":[{"Kozhi":"உறக்கம்","Valluru":"ஆட்சி","Aandhai":"இறப்பு","Mayil":"உண்ணுதல்","Kakam":"நடத்துதல்"},{"Kozhi":"நடத்துதல்","Valluru":"உண்ணுதல்","Aandhai":"ஆட்சி","Mayil":"உறக்கம்","Kakam":"இறப்பு"},{"Kozhi":"இறப்பு","Valluru":"உறக்கம்","Aandhai":"உண்ணுதல்","Mayil":"நடத்துதல்","Kakam":"ஆட்சி"},{"Kozhi":"ஆட்சி","Valluru":"நடத்துதல்","Aandhai":"உறக்கம்","Mayil":"இறப்பு","Kakam":"உண்ணுதல்"},{"Kozhi":"உண்ணுதல்","Valluru":"இறப்பு","Aandhai":"நடத்துதல்","Mayil":"ஆட்சி","Kakam":"உறக்கம்"}]}},"shukla":{"Sunday":{"day":[{"Valluru":"உண்ணுதல்","Aandhai":"நடத்துதல்","Kakam":"ஆட்சி","Kozhi":"உறக்கம்","Mayil":"இறப்பு"},{"Valluru":"நடத்துதல்","Aandhai":"ஆட்சி","Kakam":"உறக்கம்","Kozhi":"இறப்பு","Mayil":"உண்ணுதல்"},{"Valluru":"ஆட்சி","Aandhai":"உறக்கம்","Kakam":"இறப்பு","Kozhi":"உண்ணுதல்","Mayil":"நடத்துதல்"},{"Valluru":"உறக்கம்","Aandhai":"இறப்பு","Kakam":"உண்ணுதல்","Kozhi":"நடத்துதல்","Mayil":"ஆட்சி"},{"Valluru":"இறப்பு","Aandhai":"உண்ணுதல்","Kakam":"நடத்துதல்","Kozhi":"ஆட்சி","Mayil":"உறக்கம்"}],"night":[{"Valluru":"இறப்பு","Aandhai":"ஆட்சி","Kakam":"உண்ணுதல்","Kozhi":"உறக்கம்","Mayil":"நடத்துதல்"},{"Valluru":"நடத்துதல்","Aandhai":"இறப்பு","Kakam":"ஆட்சி","Kozhi":"உண்ணுதல்","Mayil":"உறக்கம்"},{"Valluru":"உறக்கம்","Aandhai":"நடத்துதல்","Kakam":"இறப்பு","Kozhi":"ஆட்சி","Mayil":"உண்ணுதல்"},{"Valluru":"உண்ணுதல்","Aandhai":"உறக்கம்","Kakam":"நடத்துதல்","Kozhi":"இறப்பு","Mayil":"ஆட்சி"},{"Valluru":"ஆட்சி","Aandhai":"உண்ணுதல்","Kakam":"உறக்கம்","Kozhi":"நடத்துதல்","Mayil":"இறப்பு"}]},"Tuesday":{"day":[{"Valluru":"உண்ணுதல்","Aandhai":"நடத்துதல்","Kakam":"ஆட்சி","Kozhi":"உறக்கம்","Mayil":"இறப்பு"},{"Valluru":"நடத்துதல்","Aandhai":"ஆட்சி","Kakam":"உறக்கம்","Kozhi":"இறப்பு","Mayil":"உண்ணுதல்"},{"Valluru":"ஆட்சி","Aandhai":"உறக்கம்","Kakam":"இறப்பு","Kozhi":"உண்ணுதல்","Mayil":"நடத்துதல்"},{"Valluru":"உறக்கம்","Aandhai":"இறப்பு","Kakam":"உண்ணுதல்","Kozhi":"நடத்துதல்","Mayil":"ஆட்சி"},{"Valluru":"இறப்பு","Aandhai":"உண்ணுதல்","Kakam":"நடத்துதல்","Kozhi":"ஆட்சி","Mayil":"உறக்கம்"}],"night":[{"Valluru":"இறப்பு","Aandhai":"ஆட்சி","Kakam":"உண்ணுதல்","Kozhi":"உறக்கம்","Mayil":"நடத்துதல்"},{"Valluru":"நடத்துதல்","Aandhai":"இறப்பு","Kakam":"ஆட்சி","Kozhi":"உண்ணுதல்","Mayil":"உறக்கம்"},{"Valluru":"உறக்கம்","Aandhai":"நடத்துதல்","Kakam":"இறப்பு","Kozhi":"ஆட்சி","Mayil":"உண்ணுதல்"},{"Valluru":"உண்ணுதல்","Aandhai":"உறக்கம்","Kakam":"நடத்துதல்","Kozhi":"இறப்பு","Mayil":"ஆட்சி"},{"Valluru":"ஆட்சி","Aandhai":"உண்ணுதல்","Kakam":"உறக்கம்","Kozhi":"நடத்துதல்","Mayil":"இறப்பு"}]},"Monday":{"day":[{"Valluru":"இறப்பு","Aandhai":"உண்ணுதல்","Kakam":"நடத்துதல்","Kozhi":"ஆட்சி","Mayil":"உறக்கம்"},{"Valluru":"உண்ணுதல்","Aandhai":"நடத்துதல்","Kakam":"ஆட்சி","Kozhi":"உறக்கம்","Mayil":"இறப்பு"},{"Valluru":"நடத்துதல்","Aandhai":"ஆட்சி","Kakam":"உறக்கம்","Kozhi":"இறப்பு","Mayil":"உண்ணுதல்"},{"Valluru":"ஆட்சி","Aandhai":"உறக்கம்","Kakam":"இறப்பு","Kozhi":"உண்ணுதல்","Mayil":"நடத்துதல்"},{"Valluru":"உறக்கம்","Aandhai":"இறப்பு","Kakam":"உண்ணுதல்","Kozhi":"நடத்துதல்","Mayil":"ஆட்சி"}],"night":[{"Valluru":"நடத்துதல்","Aandhai":"இறப்பு","Kakam":"ஆட்சி","Kozhi":"உண்ணுதல்","Mayil":"உறக்கம்"},{"Valluru":"உறக்கம்","Aandhai":"நடத்துதல்","Kakam":"இறப்பு","Kozhi":"ஆட்சி","Mayil":"உண்ணுதல்"},{"Valluru":"உண்ணுதல்","Aandhai":"உறக்கம்","Kakam":"நடத்துதல்","Kozhi":"இறப்பு","Mayil":"ஆட்சி"},{"Valluru":"ஆட்சி","Aandhai":"உண்ணுதல்","Kakam":"உறக்கம்","Kozhi":"நடத்துதல்","Mayil":"இறப்பு"},{"Valluru":"இறப்பு","Aandhai":"ஆட்சி","Kakam":"உண்ணுதல்","Kozhi":"உறக்கம்","Mayil":"நடத்துதல்"}]},"Wednesday":{"day":[{"Valluru":"இறப்பு","Aandhai":"உண்ணுதல்","Kakam":"நடத்துதல்","Kozhi":"ஆட்சி","Mayil":"உறக்கம்"},{"Valluru":"உண்ணுதல்","Aandhai":"நடத்துதல்","Kakam":"ஆட்சி","Kozhi":"உறக்கம்","Mayil":"இறப்பு"},{"Valluru":"நடத்துதல்","Aandhai":"ஆட்சி","Kakam":"உறக்கம்","Kozhi":"இறப்பு","Mayil":"உண்ணுதல்"},{"Valluru":"ஆட்சி","Aandhai":"உறக்கம்","Kakam":"இறப்பு","Kozhi":"உண்ணுதல்","Mayil":"நடத்துதல்"},{"Valluru":"உறக்கம்","Aandhai":"இறப்பு","Kakam":"உண்ணுதல்","Kozhi":"நடத்துதல்","Mayil":"ஆட்சி"}],"night":[{"Valluru":"நடத்துதல்","Aandhai":"இறப்பு","Kakam":"ஆட்சி","Kozhi":"உண்ணுதல்","Mayil":"உறக்கம்"},{"Valluru":"உறக்கம்","Aandhai":"நடத்துதல்","Kakam":"இறப்பு","Kozhi":"ஆட்சி","Mayil":"உண்ணுதல்"},{"Valluru":"உண்ணுதல்","Aandhai":"உறக்கம்","Kakam":"நடத்துதல்","Kozhi":"இறப்பு","Mayil":"ஆட்சி"},{"Valluru":"ஆட்சி","Aandhai":"உண்ணுதல்","Kakam":"உறக்கம்","Kozhi":"நடத்துதல்","Mayil":"இறப்பு"},{"Valluru":"இறப்பு","Aandhai":"ஆட்சி","Kakam":"உண்ணுதல்","Kozhi":"உறக்கம்","Mayil":"நடத்துதல்"}]},"Thursday":{"day":[{"Valluru":"உறக்கம்","Aandhai":"இறப்பு","Kakam":"உண்ணுதல்","Kozhi":"நடத்துதல்","Mayil":"ஆட்சி"},{"Valluru":"இறப்பு","Aandhai":"உண்ணுதல்","Kakam":"நடத்துதல்","Kozhi":"ஆட்சி","Mayil":"உறக்கம்"},{"Valluru":"உண்ணுதல்","Aandhai":"நடத்துதல்","Kakam":"ஆட்சி","Kozhi":"உறக்கம்","Mayil":"இறப்பு"},{"Valluru":"நடத்துதல்","Aandhai":"ஆட்சி","Kakam":"உறக்கம்","Kozhi":"இறப்பு","Mayil":"உண்ணுதல்"},{"Valluru":"ஆட்சி","Aandhai":"உறக்கம்","Kakam":"இறப்பு","Kozhi":"உண்ணுதல்","Mayil":"நடத்துதல்"}],"night":[{"Valluru":"உறக்கம்","Aandhai":"நடத்துதல்","Kakam":"இறப்பு","Kozhi":"ஆட்சி","Mayil":"உண்ணுதல்"},{"Valluru":"உண்ணுதல்","Aandhai":"உறக்கம்","Kakam":"நடத்துதல்","Kozhi":"இறப்பு","Mayil":"ஆட்சி"},{"Valluru":"ஆட்சி","Aandhai":"உண்ணுதல்","Kakam":"உறக்கம்","Kozhi":"நடத்துதல்","Mayil":"இறப்பு"},{"Valluru":"இறப்பு","Aandhai":"ஆட்சி","Kakam":"உண்ணுதல்","Kozhi":"உறக்கம்","Mayil":"நடத்துதல்"},{"Valluru":"நடத்துதல்","Aandhai":"இறப்பு","Kakam":"ஆட்சி","Kozhi":"உண்ணுதல்","Mayil":"உறக்கம்"}]},"Friday":{"day":[{"Valluru":"ஆட்சி","Aandhai":"உறக்கம்","Kakam":"இறப்பு","Kozhi":"உண்ணுதல்","Mayil":"நடத்துதல்"},{"Valluru":"உறக்கம்","Aandhai":"இறப்பு","Kakam":"உண்ணுதல்","Kozhi":"நடத்துதல்","Mayil":"ஆட்சி"},{"Valluru":"இறப்பு","Aandhai":"உண்ணுதல்","Kakam":"நடத்துதல்","Kozhi":"ஆட்சி","Mayil":"உறக்கம்"},{"Valluru":"உண்ணுதல்","Aandhai":"நடத்துதல்","Kakam":"ஆட்சி","Kozhi":"உறக்கம்","Mayil":"இறப்பு"},{"Valluru":"நடத்துதல்","Aandhai":"ஆட்சி","Kakam":"உறக்கம்","Kozhi":"இறப்பு","Mayil":"உண்ணுதல்"}],"night":[{"Valluru":"உண்ணுதல்","Aandhai":"உறக்கம்","Kakam":"நடத்துதல்","Kozhi":"இறப்பு","Mayil":"ஆட்சி"},{"Valluru":"ஆட்சி","Aandhai":"உண்ணுதல்","Kakam":"உறக்கம்","Kozhi":"நடத்துதல்","Mayil":"இறப்பு"},{"Valluru":"இறப்பு","Aandhai":"ஆட்சி","Kakam":"உண்ணுதல்","Kozhi":"உறக்கம்","Mayil":"நடத்துதல்"},{"Valluru":"நடத்துதல்","Aandhai":"இறப்பு","Kakam":"ஆட்சி","Kozhi":"உண்ணுதல்","Mayil":"உறக்கம்"},{"Valluru":"உறக்கம்","Aandhai":"நடத்துதல்","Kakam":"இறப்பு","Kozhi":"ஆட்சி","Mayil":"உண்ணுதல்"}]},"Saturday":{"day":[{"Valluru":"நடத்துதல்","Aandhai":"ஆட்சி","Kakam":"உறக்கம்","Kozhi":"இறப்பு","Mayil":"உண்ணுதல்"},{"Valluru":"ஆட்சி","Aandhai":"உறக்கம்","Kakam":"இறப்பு","Kozhi":"உண்ணுதல்","Mayil":"நடத்துதல்"},{"Valluru":"உறக்கம்","Aandhai":"இறப்பு","Kakam":"உண்ணுதல்","Kozhi":"நடத்துதல்","Mayil":"ஆட்சி"},{"Valluru":"இறப்பு","Aandhai":"உண்ணுதல்","Kakam":"நடத்துதல்","Kozhi":"ஆட்சி","Mayil":"உறக்கம்"},{"Valluru":"உண்ணுதல்","Aandhai":"நடத்துதல்","Kakam":"ஆட்சி","Kozhi":"உறக்கம்","Mayil":"இறப்பு"}],"night":[{"Valluru":"ஆட்சி","Aandhai":"உண்ணுதல்","Kakam":"உறக்கம்","Kozhi":"நடத்துதல்","Mayil":"இறப்பு"},{"Valluru":"இறப்பு","Aandhai":"ஆட்சி","Kakam":"உண்ணுதல்","Kozhi":"உறக்கம்","Mayil":"நடத்துதல்"},{"Valluru":"நடத்துதல்","Aandhai":"இறப்பு","Kakam":"ஆட்சி","Kozhi":"உண்ணுதல்","Mayil":"உறக்கம்"},{"Valluru":"உறக்கம்","Aandhai":"நடத்துதல்","Kakam":"இறப்பு","Kozhi":"ஆட்சி","Mayil":"உண்ணுதல்"},{"Valluru":"உண்ணுதல்","Aandhai":"உறக்கம்","Kakam":"நடத்துதல்","Kozhi":"இறப்பு","Mayil":"ஆட்சி"}]}}}; 
+
+
 
   // Get schedule with authentic sub-periods
   const getSchedule = (birdKey) => {
@@ -404,19 +414,7 @@ const PanchapakshiApp = () => {
     const pattern = subPeriodPatterns[patternKey];
     let cumulativeMin = yama.startMin;
     
-    // Bird order array for index mapping
-    const birdOrder = ['vulture', 'owl', 'crow', 'cock', 'peacock'];
-    const mainBirdIndex = birdOrder.indexOf(mainBirdKey);
-    
-    // Generate sub-bird sequence using +3 pattern with wrapping
-    // Vulture(1): 1-1, 1-4, 1-2, 1-5, 1-3 (positions: 1→4→2→5→3)
-    // Owl(2): 2-2, 2-5, 2-3, 2-1, 2-4 (positions: 2→5→3→1→4)
-    // Pattern: Start with self, then add +3 each time (mod 5)
-    const subBirdSequence = [];
-    for (let i = 0; i < 5; i++) {
-      let index = (mainBirdIndex + (i * 3)) % 5;
-      subBirdSequence.push(birdOrder[index]);
-    }
+    const subBirdSequence = createSubBirdSequence(mainBirdKey);
     
     // Map activities to sub-birds - CORRECTED: Get each bird's actual activity from JSON
     pattern.forEach((item, idx) => {
@@ -493,8 +491,8 @@ const PanchapakshiApp = () => {
         <div className="bg-gradient-to-r from-purple-600 to-blue-600 text-white rounded-lg p-4 sm:p-6 mb-4 shadow-lg">
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-3">
             <div className="flex items-center gap-3">
-              <Bird className="w-6 h-6 sm:w-8 sm:h-8" />
-              <div>
+            <Bird className="w-6 h-6 sm:w-8 sm:h-8" />
+            <div>
                 <h1 className="text-xl sm:text-3xl font-bold">{text.title}</h1>
                 <p className="text-xs sm:text-sm opacity-90">{text.tagline}</p>
               </div>
@@ -778,7 +776,7 @@ const PanchapakshiApp = () => {
                       .map((birdKey, idx) => `${birds[birdKey].icon} ${formatBirdName(birdKey)}`)
                       .join(' → ')}
                   </span>
-                </div>
+              </div>
               ))}
             </div>
           </div>
